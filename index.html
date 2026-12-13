@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#066926" />
+    <script>
+      /* Phones/small tablets: lay the page out at the desktop width and scale it down to fit the
+         screen, so the mobile view is the laptop design, just smaller. Pinch-zoom still works.
+         Laptops/desktops are not affected (the condition is false). To use a wider laptop layout
+         (smaller text on phones) raise DESIGN_WIDTH, e.g. to 1280. */
+      (function () {
+        var DESIGN_WIDTH = 1024;
+        var meta = document.querySelector('meta[name="viewport"]');
+        function apply() {
+          try {
+            var portrait = Math.min(screen.width, screen.height);
+            var landscape = Math.max(screen.width, screen.height);
+            var isLandscape = window.matchMedia && window.matchMedia("(orientation: landscape)").matches;
+            var w = isLandscape ? landscape : portrait;
+            if (w < DESIGN_WIDTH) {
+              var scale = Math.floor((w / DESIGN_WIDTH) * 1000) / 1000;
+              meta.setAttribute("content", "width=" + DESIGN_WIDTH + ", initial-scale=" + scale + ", minimum-scale=" + scale + ", maximum-scale=5");
+            } else {
+              meta.setAttribute("content", "width=device-width, initial-scale=1.0");
+            }
+          } catch (e) {}
+        }
+        apply();
+        window.addEventListener("orientationchange", function () { setTimeout(apply, 250); });
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Tati's Momo Corner – 100% pure veg momos, burgers, sandwiches and french fries at Swiss Bakery, Shreenagar, Nanded."
+    />
+    <title>Tati's Momo Corner – 100% Pure Veg | Nanded</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
